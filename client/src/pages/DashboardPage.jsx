@@ -80,8 +80,8 @@ const PRIORITY_DOT = {
 };
 
 /* Metric Card */
-function MetricCard({ title, value, sub, icon, color, trend }) {
-  return (
+function MetricCard({ title, value, sub, icon, color, trend, to }) {
+  const card = (
     <div style={{
       background: "var(--surface)",
       border: "1px solid var(--border)",
@@ -93,6 +93,8 @@ function MetricCard({ title, value, sub, icon, color, trend }) {
       boxShadow: "var(--shadow-sm)",
       position: "relative",
       overflow: "hidden",
+      transition: "transform 160ms ease, box-shadow 160ms ease",
+      height: "100%",
     }}>
       {/* Subtle colored top bar */}
       <div style={{
@@ -136,6 +138,12 @@ function MetricCard({ title, value, sub, icon, color, trend }) {
       </div>
     </div>
   );
+
+  return to ? (
+    <Link to={to} style={{ textDecoration: "none", color: "inherit", display: "block" }}>
+      {card}
+    </Link>
+  ) : card;
 }
 
 /* Circular Gauge */
@@ -360,14 +368,6 @@ export default function DashboardPage() {
         position: "relative",
         overflow: "hidden",
       }}>
-        {/* Background glow accent */}
-        <div style={{
-          position: "absolute", right: -60, top: -60,
-          width: 220, height: 220, borderRadius: "50%",
-          background: "radial-gradient(circle, rgba(79,110,247,.08) 0%, transparent 70%)",
-          pointerEvents: "none",
-        }} />
-
         <div style={{ flex: "1 1 18rem" }}>
           <div style={{ display: "flex", alignItems: "center", gap: "0.75rem", marginBottom: "0.3rem" }}>
             <Avatar name={user?.name} color={user?.avatarColor || "var(--accent)"} size={42} />
@@ -429,10 +429,10 @@ export default function DashboardPage() {
         gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 11rem), 1fr))",
         marginBottom: "1.35rem",
       }}>
-        <MetricCard title="Assigned to Me"  value={metrics.assignedToMe ?? 0} sub="your action items"       color="#4f6ef7" icon={<IcoTarget size={17} />} />
-        <MetricCard title="In Progress"     value={metrics.inProgress  ?? 0} sub="active right now"         color="#3b82f6" icon={<IcoClock  size={17} />} />
-        <MetricCard title="Completed"       value={metrics.completed   ?? 0} sub="finished this sprint"     color="#10b981" icon={<IcoCheck  size={17} />} trend={completionRate > 0 ? `${completionRate}%` : null} />
-        <MetricCard title="Active Projects" value={metrics.totalProjects?? 0} sub="assigned team workspaces" color="#8b5cf6" icon={<IcoLayers size={17} />} />
+        <MetricCard title="Assigned to Me"  value={metrics.assignedToMe ?? 0} sub="your action items"       color="#4f6ef7" icon={<IcoTarget size={17} />} to="/tasks" />
+        <MetricCard title="In Progress"     value={metrics.inProgress  ?? 0} sub="active right now"         color="#3b82f6" icon={<IcoClock  size={17} />} to="/tasks" />
+        <MetricCard title="Completed"       value={metrics.completed   ?? 0} sub="finished this sprint"     color="#10b981" icon={<IcoCheck  size={17} />} trend={completionRate > 0 ? `${completionRate}%` : null} to="/analytics" />
+        <MetricCard title="Active Projects" value={metrics.totalProjects?? 0} sub="assigned team workspaces" color="#8b5cf6" icon={<IcoLayers size={17} />} to="/projects" />
       </div>
 
       {/* ── MAIN GRID ─────────────────────────────────────────────── */}

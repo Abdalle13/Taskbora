@@ -15,13 +15,7 @@ export function TaskboraLogo({ size = 32, className = "" }) {
       }}
       aria-label="Taskbora Logo"
     >
-      <defs>
-        <linearGradient id="taskbora-t-grad-app" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="#3b82f6" />
-          <stop offset="100%" stopColor="#1d4ed8" />
-        </linearGradient>
-      </defs>
-      <rect width="64" height="64" rx="16" fill="url(#taskbora-t-grad-app)" />
+      <rect width="64" height="64" rx="16" fill="#2563EB" />
       <rect
         x="1.5"
         y="1.5"

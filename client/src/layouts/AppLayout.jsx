@@ -168,6 +168,17 @@ export default function AppLayout() {
           >
             <IconLogout /> Sign out
           </button>
+          <p style={{ margin: 0, textAlign: "center", fontSize: "0.68rem", color: "var(--muted)" }}>
+            Built by{" "}
+            <a
+              href="https://abdalle-portfolio.netlify.app"
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{ color: "var(--accent)", fontWeight: 700, textDecoration: "none" }}
+            >
+              Abdalle Hussein
+            </a>
+          </p>
         </div>
       </aside>
 
