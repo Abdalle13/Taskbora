@@ -121,30 +121,42 @@ export default function AppLayout() {
 
         {/* Nav Links */}
         <nav style={{ flex: 1, padding: "0.75rem 0.625rem", display: "flex", flexDirection: "column", gap: "2px", overflowY: "auto" }} aria-label="Main navigation">
-          {currentNav.map(({ to, label, end, icon: Icon }) => (
-            <NavLink
-              key={to}
-              to={to}
-              end={end}
-              className={({ isActive }) => "nav-link" + (isActive ? " active" : "")}
-              onClick={() => setOpen(false)}
-            >
-              <Icon />
-              {label}
-            </NavLink>
-          ))}
+          {currentNav.map(({ to, label, end, icon: Icon }) => {
+            const isActive = end
+              ? location.pathname === to
+              : location.pathname === to || location.pathname.startsWith(to + "/");
+            return (
+              <button
+                key={to}
+                type="button"
+                className={"nav-link" + (isActive ? " active" : "")}
+                style={{ width: "100%", border: "none", background: isActive ? undefined : "transparent", cursor: "pointer", textAlign: "left" }}
+                onClick={() => {
+                  navigate(to);
+                  setOpen(false);
+                }}
+              >
+                <Icon />
+                {label}
+              </button>
+            );
+          })}
         </nav>
 
         {/* Bottom Navigation Section: Settings pinned above profile */}
         <div style={{ padding: "0.5rem 0.625rem 0.25rem", borderTop: "1px solid var(--border)" }}>
-          <NavLink
-            to="/profile"
-            className={({ isActive }) => "nav-link" + (isActive ? " active" : "")}
-            onClick={() => setOpen(false)}
+          <button
+            type="button"
+            className={"nav-link" + (location.pathname.startsWith("/profile") ? " active" : "")}
+            style={{ width: "100%", border: "none", background: location.pathname.startsWith("/profile") ? undefined : "transparent", cursor: "pointer", textAlign: "left" }}
+            onClick={() => {
+              navigate("/profile");
+              setOpen(false);
+            }}
           >
             <IconSettings />
             Settings
-          </NavLink>
+          </button>
         </div>
 
         {/* User Profile Footer */}

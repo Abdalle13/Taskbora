@@ -14,6 +14,7 @@ export default function ProfilePage() {
 
   // Profile edit form
   const [name, setName] = useState(user?.name || "");
+  const [email, setEmail] = useState(user?.email || "");
   const [profilePending, setProfilePending] = useState(false);
 
   // Password change form
@@ -22,13 +23,20 @@ export default function ProfilePage() {
   const [confirmPassword, setConfirmPassword] = useState("");
   const [pwPending, setPwPending] = useState(false);
 
+  useEffect(() => {
+    if (user) {
+      setName(user.name || "");
+      setEmail(user.email || "");
+    }
+  }, [user]);
+
   if (!user) return null;
 
   async function handleUpdateProfile(e) {
     e.preventDefault();
     setProfilePending(true);
     try {
-      await updateProfile({ name });
+      await updateProfile({ name: name.trim(), email: email.trim().toLowerCase() });
       await refreshUser(); // update sidebar/navbar immediately
       showToast("Profile updated successfully.");
     } catch (err) {
@@ -132,13 +140,14 @@ export default function ProfilePage() {
                 />
               </div>
               <div>
-                <label className="label" htmlFor="email-display">Email address</label>
+                <label className="label" htmlFor="email-input">Email address</label>
                 <input
-                  id="email-display"
+                  id="email-input"
+                  type="email"
                   className="input"
-                  value={user.email}
-                  disabled
-                  style={{ opacity: 0.7, background: "var(--surface2)" }}
+                  value={email}
+                  onChange={e => setEmail(e.target.value)}
+                  required
                 />
               </div>
             </div>

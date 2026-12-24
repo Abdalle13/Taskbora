@@ -127,10 +127,24 @@ export const changePassword = asyncHandler(async (req, res) => {
 });
 
 export const updateProfile = asyncHandler(async (req, res) => {
-  const { name, title } = req.body;
+  const { name, title, email } = req.body;
   const updates = {};
   if (name !== undefined) updates.name = validateName(name);
   if (title !== undefined) updates.title = String(title).trim().slice(0, 50);
+
+  if (email !== undefined) {
+    const cleanEmail = normalizeEmail(email);
+    if (!isValidEmail(cleanEmail)) {
+      throw new AppError("Please enter a valid email address.", 400, "VALIDATION_ERROR");
+    }
+    if (cleanEmail !== req.user.email) {
+      const existing = await UserDB.findOne({ email: cleanEmail });
+      if (existing && String(existing.id) !== String(req.user._id)) {
+        throw new AppError("This email address is already in use by another account.", 409, "CONFLICT");
+      }
+      updates.email = cleanEmail;
+    }
+  }
 
   const updated = await UserDB.update(req.user._id, updates);
   res.json({ success: true, data: { user: publicUser(updated) } });
