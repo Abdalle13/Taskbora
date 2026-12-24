@@ -10,26 +10,18 @@ export function TaskboraLogo({ size = 32, className = "" }) {
       style={{
         display: "block",
         flexShrink: 0,
-        borderRadius: `${Math.round(size * 0.24)}px`,
+        borderRadius: `${Math.round(size * 0.22)}px`,
       }}
       aria-label="Taskbora Logo"
     >
-      {/* Solid architectural cobalt background */}
-      <rect width="64" height="64" rx="15" fill="#1D4ED8" />
-      {/* Top task bar */}
-      <rect x="14" y="16" width="24" height="7" rx="3.5" fill="#93C5FD" />
-      {/* Middle task bar */}
-      <rect x="14" y="28" width="16" height="7" rx="3.5" fill="#FFFFFF" />
-      {/* Bottom task bar */}
-      <rect x="14" y="40" width="12" height="7" rx="3.5" fill="#FFFFFF" fillOpacity="0.7" />
-      {/* Crisp completion checkmark */}
-      <path
-        d="M32 38L39.5 45.5L52 29"
-        stroke="#FFFFFF"
-        strokeWidth="5.5"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
+      {/* Solid deep cobalt canvas */}
+      <rect width="64" height="64" rx="14" fill="#1D4ED8" />
+      {/* Chamfered architectural crossbar */}
+      <path d="M14 16H50L45 25H14V16Z" fill="#FFFFFF" />
+      {/* Vertical stem with clean geometric step */}
+      <path d="M27 25H37V49L27 45V25Z" fill="#FFFFFF" />
+      {/* Subtle Swiss accent notch on crossbar */}
+      <path d="M14 25H27V29H18L14 25Z" fill="#93C5FD" />
     </svg>
   );
 }
