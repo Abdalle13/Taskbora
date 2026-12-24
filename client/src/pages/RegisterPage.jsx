@@ -1,4 +1,4 @@
-import { useState } from "react";
+﻿import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext.jsx";
 import AuthLayout from "../layouts/AuthLayout.jsx";
@@ -80,7 +80,7 @@ export default function RegisterPage() {
             className="input input-lg"
             type="text"
             autoComplete="username"
-            placeholder="johndoe"
+            placeholder="e.g. abdalle_13"
             value={username}
             onChange={e => setUsername(e.target.value)}
             required
@@ -97,7 +97,7 @@ export default function RegisterPage() {
             className="input input-lg"
             type="email"
             autoComplete="email"
-            placeholder="johndoe@gmail.com"
+            placeholder="name@company.com"
             value={email}
             onChange={e => setEmail(e.target.value)}
             style={{ borderRadius: "8px" }}
@@ -114,7 +114,7 @@ export default function RegisterPage() {
               className="input input-lg"
               type={showPassword ? "text" : "password"}
               autoComplete="new-password"
-              placeholder="Enter at least 8 characters"
+              placeholder="Minimum 8 characters"
               value={password}
               onChange={e => setPassword(e.target.value)}
               style={{ paddingRight: "2.5rem", borderRadius: "8px" }}
@@ -155,9 +155,10 @@ export default function RegisterPage() {
           style={{ width: "100%", borderRadius: "8px", fontWeight: 700, marginTop: "0.25rem" }}
           disabled={pending}
         >
-          {pending ? "Creating Account�" : "Register Now"}
+          {pending ? "Creating Account…" : "Register Now"}
         </button>
       </form>
     </AuthLayout>
   );
 }
+

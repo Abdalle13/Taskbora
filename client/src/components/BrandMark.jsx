@@ -10,25 +10,25 @@ export function TaskboraLogo({ size = 32, className = "" }) {
       style={{
         display: "block",
         flexShrink: 0,
-        borderRadius: `${size * 0.25}px`,
-        boxShadow: "0 2px 8px rgba(37, 99, 235, 0.25)",
+        borderRadius: `${Math.round(size * 0.24)}px`,
       }}
       aria-label="Taskbora Logo"
     >
-      <rect width="64" height="64" rx="16" fill="#2563EB" />
-      <rect
-        x="1.5"
-        y="1.5"
-        width="61"
-        height="61"
-        rx="14.5"
-        fill="none"
-        stroke="rgba(255,255,255,0.2)"
-        strokeWidth="1.5"
-      />
+      {/* Solid architectural cobalt background */}
+      <rect width="64" height="64" rx="15" fill="#1D4ED8" />
+      {/* Top task bar */}
+      <rect x="14" y="16" width="24" height="7" rx="3.5" fill="#93C5FD" />
+      {/* Middle task bar */}
+      <rect x="14" y="28" width="16" height="7" rx="3.5" fill="#FFFFFF" />
+      {/* Bottom task bar */}
+      <rect x="14" y="40" width="12" height="7" rx="3.5" fill="#FFFFFF" fillOpacity="0.7" />
+      {/* Crisp completion checkmark */}
       <path
-        d="M 17 15 L 47 15 C 48.66 15 50 16.34 50 18 L 50 20 C 50 21.66 48.66 23 47 23 L 37 23 L 37 47 C 37 48.66 35.66 50 34 50 L 30 50 C 28.34 50 27 48.66 27 47 L 27 23 L 17 23 C 15.34 23 14 21.66 14 20 L 14 18 C 14 16.34 15.34 15 17 15 Z"
-        fill="#ffffff"
+        d="M32 38L39.5 45.5L52 29"
+        stroke="#FFFFFF"
+        strokeWidth="5.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
     </svg>
   );

@@ -195,7 +195,26 @@ export default function AppLayout() {
       {/* ── Main View Container ── */}
       <div style={{ flex: 1, minWidth: 0, display: "flex", flexDirection: "column", overflow: "hidden" }}>
         {/* ── Clean Top Navbar ── */}
+        <style>{`
+          .tb-topbar {
+            padding: 0 1rem;
+          }
+          .tb-main-content {
+            flex: 1;
+            overflow: auto;
+            padding: 1rem 0.9rem 2.25rem;
+          }
+          @media (min-width: 640px) {
+            .tb-topbar {
+              padding: 0 1.5rem;
+            }
+            .tb-main-content {
+              padding: 1.75rem 1.75rem 3rem;
+            }
+          }
+        `}</style>
         <header
+          className="tb-topbar"
           style={{
             height: "var(--header-h, 3.25rem)",
             borderBottom: "1px solid var(--border)",
@@ -203,7 +222,6 @@ export default function AppLayout() {
             display: "flex",
             alignItems: "center",
             justifyContent: "space-between",
-            padding: "0 1.5rem",
             position: "sticky",
             top: 0,
             zIndex: 20,
@@ -255,7 +273,7 @@ export default function AppLayout() {
         </header>
 
         {/* Page Content */}
-        <main style={{ flex: 1, overflow: "auto", padding: "1.75rem 1.75rem 3rem" }}>
+        <main className="tb-main-content">
           <Outlet />
         </main>
       </div>

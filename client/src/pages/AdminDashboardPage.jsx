@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import { getAdminStats, getErrorMessage } from "../lib/api.js";
 import { useAuth } from "../context/AuthContext.jsx";
 import {
@@ -35,61 +36,67 @@ const PROJECT_COLORS = {
 function pct(a, b) { return b ? Math.round((a / b) * 100) : 0; }
 
 /* ─── KPI Card ──────────────────────────────────────────────── */
-function KpiCard({ icon, label, value, sub, trend, gradient }) {
-  return (
+function KpiCard({ icon, label, value, sub, trend, accent, to }) {
+  const card = (
     <div style={{
       position: "relative",
       borderRadius: "16px",
-      padding: "1.5rem 1.5rem 1.25rem",
+      padding: "1.05rem 1.1rem",
       overflow: "hidden",
       background: "var(--surface)",
       border: "1px solid var(--border)",
       boxShadow: "var(--shadow-sm)",
       display: "flex",
       flexDirection: "column",
-      gap: "0.75rem",
+      gap: "0.55rem",
+      height: "100%",
+      transition: "transform 160ms ease, box-shadow 160ms ease",
     }}>
-      {/* Glow blob */}
+      {/* Crisp solid top accent bar */}
       <div style={{
-        position: "absolute", top: "-1.5rem", right: "-1.5rem",
-        width: "7rem", height: "7rem",
-        borderRadius: "50%",
-        background: gradient,
-        opacity: 0.12,
-        filter: "blur(24px)",
-        pointerEvents: "none",
+        position: "absolute", top: 0, left: 0, right: 0,
+        height: "3px", background: accent,
       }} />
-      {/* Icon pill */}
-      <div style={{
-        width: 42, height: 42, borderRadius: "11px",
-        background: gradient,
-        display: "flex", alignItems: "center", justifyContent: "center",
-      }}>
-        {icon}
-      </div>
-      {/* Numbers */}
-      <div>
-        <div style={{ fontSize: "0.72rem", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.07em", color: "var(--muted)", marginBottom: "0.2rem" }}>
+
+      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "0.5rem" }}>
+        <div style={{ fontSize: "0.68rem", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.06em", color: "var(--muted)" }}>
           {label}
         </div>
-        <div style={{ fontSize: "2.1rem", fontWeight: 800, letterSpacing: "-0.04em", lineHeight: 1, color: "var(--ink)" }}>
-          {value}
+        <div style={{
+          width: 34, height: 34, borderRadius: "10px",
+          background: accent,
+          display: "flex", alignItems: "center", justifyContent: "center",
+          flexShrink: 0,
+        }}>
+          {icon}
         </div>
-        {sub && <div style={{ fontSize: "0.775rem", color: "var(--muted)", marginTop: "0.3rem" }}>{sub}</div>}
       </div>
+
+      <div style={{ fontSize: "1.85rem", fontWeight: 800, letterSpacing: "-0.04em", lineHeight: 1, color: "var(--ink)" }}>
+        {value}
+      </div>
+
+      {sub && <div style={{ fontSize: "0.74rem", color: "var(--muted)" }}>{sub}</div>}
+
       {trend !== undefined && (
         <div style={{
           display: "inline-flex", alignItems: "center", gap: "0.3rem",
-          fontSize: "0.75rem", fontWeight: 700,
+          fontSize: "0.72rem", fontWeight: 700,
           color: trend >= 0 ? "var(--green)" : "var(--red)",
           background: trend >= 0 ? "var(--green-soft)" : "var(--red-soft)",
-          borderRadius: "999px", padding: "2px 10px", alignSelf: "flex-start",
+          borderRadius: "999px", padding: "2px 9px", alignSelf: "flex-start",
         }}>
           {trend >= 0 ? "↑" : "↓"} {Math.abs(trend)}%
         </div>
       )}
     </div>
   );
+
+  return to ? (
+    <Link to={to} style={{ textDecoration: "none", color: "inherit", display: "block", height: "100%" }}>
+      {card}
+    </Link>
+  ) : card;
 }
 
 /* ─── Section Panel ─────────────────────────────────────────── */
@@ -194,12 +201,34 @@ export default function AdminDashboardPage() {
 
 
   return (
-    <section className="fade-in" style={{ display: "flex", flexDirection: "column", gap: "1.5rem" }}>
+    <section className="fade-in" style={{ display: "flex", flexDirection: "column", gap: "1.25rem", maxWidth: 1200, margin: "0 auto" }}>
+      <style>{`
+        .tb-admin-kpi-grid {
+          display: grid;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 0.75rem;
+        }
+        .tb-admin-nav-grid {
+          display: grid;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 0.65rem;
+        }
+        @media (min-width: 768px) {
+          .tb-admin-kpi-grid {
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 1rem;
+          }
+          .tb-admin-nav-grid {
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 0.75rem;
+          }
+        }
+      `}</style>
 
       {/* Header */}
       <div style={{
         borderRadius: '16px',
-        padding: '1.25rem 1.5rem',
+        padding: '1.15rem 1.35rem',
         background: 'var(--surface)',
         border: '1px solid var(--border)',
         boxShadow: 'var(--shadow-sm)',
@@ -207,16 +236,16 @@ export default function AdminDashboardPage() {
         alignItems: 'center',
         justifyContent: 'space-between',
         flexWrap: 'wrap',
-        gap: '1rem',
+        gap: '0.85rem',
       }}>
         <div style={{ flex: '1 1 15rem' }}>
-          <div style={{ fontSize: '0.72rem', fontWeight: 700, color: 'var(--muted)', textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: '0.35rem', display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
-            <IcoShield /> Admin Panel
+          <div style={{ fontSize: '0.7rem', fontWeight: 700, color: 'var(--accent)', textTransform: 'uppercase', letterSpacing: '0.07em', marginBottom: '0.3rem', display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
+            <IcoShield /> System Administration
           </div>
-          <h1 style={{ margin: 0, fontSize: '1.45rem', fontWeight: 800, letterSpacing: '-0.02em', color: 'var(--ink)', lineHeight: 1.25 }}>
+          <h1 style={{ margin: 0, fontSize: '1.4rem', fontWeight: 800, letterSpacing: '-0.025em', color: 'var(--ink)', lineHeight: 1.2 }}>
             {greeting}, {user?.name?.split(" ")[0]}
           </h1>
-          <p style={{ margin: '0.3rem 0 0', fontSize: '0.84rem', color: 'var(--muted)' }}>
+          <p style={{ margin: '0.25rem 0 0', fontSize: '0.8rem', color: 'var(--muted)' }}>
             {new Date().toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" })}
           </p>
         </div>
@@ -233,21 +262,50 @@ export default function AdminDashboardPage() {
         </div>
       </div>
 
+      {/* Quick Admin Shortcuts */}
+      <div className="tb-admin-nav-grid">
+        {[
+          { to: "/admin/users", label: "Manage Users", sub: `${m.totalUsers ?? 0} accounts` },
+          { to: "/admin/projects", label: "All Projects", sub: `${m.totalProjects ?? 0} workspaces` },
+          { to: "/admin/roles", label: "Roles & Access", sub: "Permissions" },
+          { to: "/admin/reports", label: "Reports", sub: "System analytics" },
+        ].map((item) => (
+          <Link
+            key={item.to}
+            to={item.to}
+            style={{
+              textDecoration: "none",
+              background: "var(--surface)",
+              border: "1px solid var(--border)",
+              borderRadius: "12px",
+              padding: "0.75rem 0.9rem",
+              display: "flex",
+              flexDirection: "column",
+              gap: "0.15rem",
+              boxShadow: "var(--shadow-sm)",
+            }}
+          >
+            <span style={{ fontSize: "0.82rem", fontWeight: 700, color: "var(--ink)" }}>{item.label}</span>
+            <span style={{ fontSize: "0.72rem", color: "var(--muted)" }}>{item.sub}</span>
+          </Link>
+        ))}
+      </div>
+
       {/* KPI Cards */}
-      <div style={{ display:"grid", gap:"1rem", gridTemplateColumns:"repeat(auto-fit, minmax(min(100%, 12rem), 1fr))" }}>
+      <div className="tb-admin-kpi-grid">
         <KpiCard icon={<IcoFolder />} label="Total Projects" value={m.totalProjects ?? 0}
-          sub={`${(ch.projectStatus||[]).find(s=>s.status==="active")?.count ?? 0} currently active`}
-          gradient="linear-gradient(135deg,#6b84ff,#4f6ef7)" />
-        <KpiCard icon={<IcoCheck />} label="Tasks Completed" value={doneTasks}
+          sub={`${(ch.projectStatus||[]).find(s=>s.status==="active")?.count ?? 0} active`}
+          accent="#4f6ef7" to="/admin/projects" />
+        <KpiCard icon={<IcoCheck />} label="Tasks Done" value={doneTasks}
           sub={`of ${totalTasks} total tasks`}
-          gradient="linear-gradient(135deg,#2bc97e,#17a55e)" />
+          accent="#10b981" to="/admin/reports" />
         <KpiCard icon={<IcoUsers />} label="Active Members" value={m.activeUsers ?? 0}
-          sub={`${m.totalUsers ?? 0} registered accounts`}
-          gradient="linear-gradient(135deg,#a07af0,#7c52e8)" />
-        <KpiCard icon={<IcoZap />} label="Completion Rate" value={`${rate}%`}
-          sub={`${doneTasks} of ${totalTasks} tasks done`}
+          sub={`${m.totalUsers ?? 0} registered`}
+          accent="#7c52e8" to="/admin/users" />
+        <KpiCard icon={<IcoZap />} label="Completion" value={`${rate}%`}
+          sub={`${doneTasks} completed`}
           trend={rate > 50 ? rate - 50 : undefined}
-          gradient="linear-gradient(135deg,#f0a030,#d97c10)" />
+          accent="#f59e0b" to="/admin/reports" />
       </div>
 
       {/* Charts */}

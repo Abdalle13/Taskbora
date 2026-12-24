@@ -82,14 +82,12 @@ const PRIORITY_DOT = {
 /* Metric Card */
 function MetricCard({ title, value, sub, icon, color, trend, to }) {
   const card = (
-    <div style={{
+    <div className="tb-kpi-card" style={{
       background: "var(--surface)",
       border: "1px solid var(--border)",
       borderRadius: "16px",
-      padding: "1.2rem 1.3rem",
       display: "flex",
       flexDirection: "column",
-      gap: "0.65rem",
       boxShadow: "var(--shadow-sm)",
       position: "relative",
       overflow: "hidden",
@@ -102,31 +100,31 @@ function MetricCard({ title, value, sub, icon, color, trend, to }) {
         height: "3px", background: color, borderRadius: "16px 16px 0 0",
       }} />
 
-      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-        <span style={{
-          fontSize: "0.72rem", fontWeight: 700, textTransform: "uppercase",
-          letterSpacing: "0.07em", color: "var(--muted)",
+      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "0.4rem" }}>
+        <span className="tb-kpi-label" style={{
+          fontWeight: 700, textTransform: "uppercase",
+          letterSpacing: "0.06em", color: "var(--muted)",
         }}>
           {title}
         </span>
-        <div style={{
-          width: 36, height: 36, borderRadius: "10px",
+        <div className="tb-kpi-icon" style={{
+          borderRadius: "10px",
           background: `${color}18`, color,
-          display: "flex", alignItems: "center", justifyContent: "center",
+          display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0,
         }}>
           {icon}
         </div>
       </div>
 
-      <div style={{ fontSize: "2.1rem", fontWeight: 800, letterSpacing: "-0.04em", color: "var(--ink)", lineHeight: 1 }}>
+      <div className="tb-kpi-value" style={{ fontWeight: 800, letterSpacing: "-0.04em", color: "var(--ink)", lineHeight: 1 }}>
         {value}
       </div>
 
-      <div style={{ display: "flex", alignItems: "center", gap: "0.4rem" }}>
+      <div style={{ display: "flex", alignItems: "center", gap: "0.4rem", flexWrap: "wrap" }}>
         {trend != null && (
           <span style={{
             display: "inline-flex", alignItems: "center", gap: "0.2rem",
-            fontSize: "0.72rem", fontWeight: 700,
+            fontSize: "0.7rem", fontWeight: 700,
             color: "var(--green)", background: "var(--green-soft)",
             padding: "2px 7px", borderRadius: "999px",
           }}>
@@ -134,13 +132,13 @@ function MetricCard({ title, value, sub, icon, color, trend, to }) {
             {trend}
           </span>
         )}
-        <span style={{ fontSize: "0.75rem", color: "var(--muted)" }}>{sub}</span>
+        <span style={{ fontSize: "0.73rem", color: "var(--muted)" }}>{sub}</span>
       </div>
     </div>
   );
 
   return to ? (
-    <Link to={to} style={{ textDecoration: "none", color: "inherit", display: "block" }}>
+    <Link to={to} style={{ textDecoration: "none", color: "inherit", display: "block", height: "100%" }}>
       {card}
     </Link>
   ) : card;
@@ -350,41 +348,120 @@ export default function DashboardPage() {
   const firstName       = user?.name ? user.name.split(" ")[0] : "there";
 
   return (
-    <section className="fade-in" style={{ maxWidth: 1200, margin: "0 auto", paddingBottom: "3rem" }}>
+    <section className="fade-in" style={{ maxWidth: 1200, margin: "0 auto", paddingBottom: "2.5rem" }}>
+      <style>{`
+        .tb-hero-card {
+          background: var(--surface);
+          border: 1px solid var(--border);
+          border-radius: 16px;
+          padding: 1rem 1.05rem;
+          margin-bottom: 1rem;
+          box-shadow: var(--shadow-sm);
+          display: flex;
+          flex-direction: column;
+          gap: 0.9rem;
+        }
+        .tb-hero-title {
+          margin: 0;
+          font-size: 1.2rem;
+          font-weight: 800;
+          letter-spacing: -0.03em;
+          color: var(--ink);
+          line-height: 1.2;
+        }
+        .tb-hero-actions {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 0.55rem;
+          width: 100%;
+        }
+        .tb-hero-date {
+          display: none;
+        }
+        .tb-kpi-grid {
+          display: grid;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 0.75rem;
+          margin-bottom: 1.15rem;
+        }
+        .tb-kpi-card {
+          padding: 0.95rem 0.95rem 0.9rem;
+          gap: 0.45rem;
+        }
+        .tb-kpi-label {
+          font-size: 0.65rem;
+        }
+        .tb-kpi-icon {
+          width: 30px;
+          height: 30px;
+        }
+        .tb-kpi-value {
+          font-size: 1.65rem;
+        }
+        @media (min-width: 768px) {
+          .tb-hero-card {
+            border-radius: 18px;
+            padding: 1.4rem 1.75rem;
+            margin-bottom: 1.25rem;
+            flex-direction: row;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1.25rem;
+          }
+          .tb-hero-title {
+            font-size: 1.5rem;
+          }
+          .tb-hero-actions {
+            display: flex;
+            width: auto;
+            align-items: center;
+            gap: 0.65rem;
+            flex-wrap: wrap;
+          }
+          .tb-hero-date {
+            display: inline-flex;
+          }
+          .tb-kpi-grid {
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 1rem;
+            margin-bottom: 1.35rem;
+          }
+          .tb-kpi-card {
+            padding: 1.2rem 1.3rem;
+            gap: 0.65rem;
+          }
+          .tb-kpi-label {
+            font-size: 0.72rem;
+          }
+          .tb-kpi-icon {
+            width: 36px;
+            height: 36px;
+          }
+          .tb-kpi-value {
+            font-size: 2.1rem;
+          }
+        }
+      `}</style>
 
       {/* ── HERO HEADER ────────────────────────────────────────────── */}
-      <div style={{
-        background: "var(--surface)",
-        border: "1px solid var(--border)",
-        borderRadius: "18px",
-        padding: "1.5rem 1.75rem",
-        marginBottom: "1.25rem",
-        boxShadow: "var(--shadow-sm)",
-        display: "flex",
-        justifyContent: "space-between",
-        alignItems: "center",
-        flexWrap: "wrap",
-        gap: "1.25rem",
-        position: "relative",
-        overflow: "hidden",
-      }}>
-        <div style={{ flex: "1 1 18rem" }}>
-          <div style={{ display: "flex", alignItems: "center", gap: "0.75rem", marginBottom: "0.3rem" }}>
-            <Avatar name={user?.name} color={user?.avatarColor || "var(--accent)"} size={42} />
-            <div>
-              <h1 style={{ margin: 0, fontSize: "1.5rem", fontWeight: 800, letterSpacing: "-0.035em", color: "var(--ink)" }}>
+      <div className="tb-hero-card">
+        <div style={{ minWidth: 0 }}>
+          <div style={{ display: "flex", alignItems: "center", gap: "0.75rem" }}>
+            <Avatar name={user?.name} color={user?.avatarColor || "var(--accent)"} size={40} />
+            <div style={{ minWidth: 0 }}>
+              <h1 className="tb-hero-title">
                 {greeting}, {firstName}
               </h1>
-              <p style={{ margin: 0, fontSize: "0.82rem", color: "var(--muted)" }}>
-                Here is your workspace overview for today.
+              <p style={{ margin: "0.2rem 0 0", fontSize: "0.8rem", color: "var(--muted)" }}>
+                Workspace overview &middot; {todayStr}
               </p>
             </div>
           </div>
         </div>
 
-        <div style={{ display: "flex", alignItems: "center", gap: "0.65rem", flexWrap: "wrap" }}>
-          <div style={{
-            display: "inline-flex", alignItems: "center", gap: "0.4rem",
+        <div className="tb-hero-actions">
+          <div className="tb-hero-date" style={{
+            alignItems: "center", gap: "0.4rem",
             background: "var(--surface2)", padding: "0.5rem 0.9rem",
             borderRadius: "10px", fontSize: "0.8rem", fontWeight: 600,
             color: "var(--ink2)", border: "1px solid var(--border)", whiteSpace: "nowrap",
@@ -392,10 +469,10 @@ export default function DashboardPage() {
             <IcoCalendar size={13} />
             {todayStr}
           </div>
-          <Link to="/tasks" className="btn btn-secondary" style={{ gap: "0.4rem", fontSize: "0.82rem", fontWeight: 600, whiteSpace: "nowrap" }}>
+          <Link to="/tasks" className="btn btn-secondary" style={{ justifyContent: "center", gap: "0.4rem", fontSize: "0.82rem", fontWeight: 600, whiteSpace: "nowrap" }}>
             <IcoBoard size={14} /> Task Board
           </Link>
-          <Link to="/projects" className="btn btn-primary" style={{ gap: "0.4rem", fontSize: "0.82rem", fontWeight: 600, whiteSpace: "nowrap" }}>
+          <Link to="/projects" className="btn btn-primary" style={{ justifyContent: "center", gap: "0.4rem", fontSize: "0.82rem", fontWeight: 600, whiteSpace: "nowrap" }}>
             <IcoPlus size={14} /> New Project
           </Link>
         </div>
@@ -424,11 +501,7 @@ export default function DashboardPage() {
       )}
 
       {/* ── METRIC CARDS ──────────────────────────────────────────── */}
-      <div style={{
-        display: "grid", gap: "1rem",
-        gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 11rem), 1fr))",
-        marginBottom: "1.35rem",
-      }}>
+      <div className="tb-kpi-grid">
         <MetricCard title="Assigned to Me"  value={metrics.assignedToMe ?? 0} sub="your action items"       color="#4f6ef7" icon={<IcoTarget size={17} />} to="/tasks" />
         <MetricCard title="In Progress"     value={metrics.inProgress  ?? 0} sub="active right now"         color="#3b82f6" icon={<IcoClock  size={17} />} to="/tasks" />
         <MetricCard title="Completed"       value={metrics.completed   ?? 0} sub="finished this sprint"     color="#10b981" icon={<IcoCheck  size={17} />} trend={completionRate > 0 ? `${completionRate}%` : null} to="/analytics" />

@@ -1,4 +1,4 @@
-import { useState } from "react";
+﻿import { useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext.jsx";
 import AuthLayout from "../layouts/AuthLayout.jsx";
@@ -70,7 +70,7 @@ export default function LoginPage() {
             className="input input-lg"
             type="text"
             autoComplete="username"
-            placeholder="johndoe"
+            placeholder="e.g. abdalle_13"
             value={username}
             onChange={e => setUsername(e.target.value)}
             required
@@ -88,7 +88,7 @@ export default function LoginPage() {
               className="input input-lg"
               type={showPassword ? "text" : "password"}
               autoComplete="current-password"
-              placeholder="Enter your password"
+              placeholder="••••••••"
               value={password}
               onChange={e => setPassword(e.target.value)}
               style={{ paddingRight: "2.5rem", borderRadius: "8px" }}
@@ -148,9 +148,10 @@ export default function LoginPage() {
           style={{ width: "100%", borderRadius: "8px", fontWeight: 700, marginTop: "0.25rem" }}
           disabled={pending}
         >
-          {pending ? "Logging In�" : "Log In"}
+          {pending ? "Logging In…" : "Log In"}
         </button>
       </form>
     </AuthLayout>
   );
 }
+
