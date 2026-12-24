@@ -70,7 +70,7 @@ export default function LoginPage() {
             className="input input-lg"
             type="text"
             autoComplete="username"
-            placeholder="e.g. abdalle_13"
+            placeholder="e.g. johndoe"
             value={username}
             onChange={e => setUsername(e.target.value)}
             required
@@ -154,4 +154,5 @@ export default function LoginPage() {
     </AuthLayout>
   );
 }
+
 
